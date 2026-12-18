@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZooMate | Explore The Wild</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+:root{
+ --green:#173e2b;
+ --dark:#102d20;
+ --lime:#c4ef91;
+ --cream:#f7f8f1;
+ --muted:#748175;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ height:76px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#fff;position:sticky;
+ top:0;z-index:10;box-shadow:0 3px 20px #142e1b0b
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#639c49}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;color:#435449;font-size:14px;font-weight:600}
+nav a:hover{color:#659d4c}
+.header-btn,.primary{
+ border:0;border-radius:8px;background:var(--green);
+ color:white;padding:13px 20px;font-weight:700
+}
+.hero{
+ min-height:570px;display:flex;align-items:center;padding:75px 8%;
+ color:white;position:relative;
+ background:linear-gradient(90deg,#0c261eeF 0%,#0c261e99 50%,#0c261e20 100%),
+ url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1800') center/cover
+}
+.hero-content{max-width:670px}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:3px;font-weight:800}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(45px,7vw,78px);line-height:1.08;margin:23px 0}
+.hero p{font-size:16px;line-height:1.9;color:#e1eadf;max-width:520px}
+.hero-actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.hero .primary{background:var(--lime);color:var(--dark);padding:16px 24px}
+.secondary{border:1px solid #ffffff90;background:#ffffff10;color:white;padding:15px 23px;border-radius:8px}
+.container{padding:75px 8%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.section-head h2{font-family:'Playfair Display',serif;font-size:36px}
+.section-head p{color:var(--muted);font-size:14px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-35px;position:relative;z-index:2}
+.stat{background:white;border-radius:13px;padding:24px;box-shadow:0 8px 30px #142e1b0b}
+.stat small{color:var(--muted);font-weight:600}
+.stat h2{font-size:32px;margin:9px 0;color:#467b40}
+.stat p{font-size:12px;color:var(--muted)}
+.search-area{display:flex;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+.search-area input{flex:1;min-width:220px;padding:15px;border:1px solid #e2e8dc;background:white;border-radius:9px;outline:none}
+.filter{padding:14px 18px;background:white;border:1px solid #e2e8dc;border-radius:9px;color:var(--green)}
+.animal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.animal-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 25px #172d1a0a;transition:.25s}
+.animal-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px #172d1a15}
+.animal-image{height:215px;position:relative;background:#dce9d6}
+.animal-image img{width:100%;height:100%;object-fit:cover}
+.animal-tag{position:absolute;top:14px;left:14px;background:white;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:800}
+.animal-info{padding:20px}
+.animal-info h3{font-size:21px;margin-bottom:12px}
+.animal-info p{font-size:13px;color:var(--muted);margin:8px 0}
+.animal-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.status{font-size:12px;color:#32804a;font-weight:800}
+.find-btn{background:#edf5e9;border:0;padding:10px 14px;border-radius:7px;color:#2b693b;font-weight:700;font-size:12px}
+.map-section{background:#eaf0e5}
+.map-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:22px}
+.map-canvas{
+ min-height:420px;border-radius:17px;position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#a9cc92 0 20%,transparent 21%),
+ radial-gradient(ellipse at 10% 80%,#a9cc92 0 18%,transparent 19%),
+ radial-gradient(ellipse at 85% 20%,#a9cc92 0 17%,transparent 18%),
+ #d9e8cd;
+ border:7px solid white;
+}
+.map-road{position:absolute;width:130%;height:35px;background:#f8f5e8;top:49%;left:-10%;transform:rotate(-15deg);border:2px solid #d4d0b8}
+.map-road.two{top:20%;transform:rotate(65deg);left:5%}
+.map-zone{
+ position:absolute;background:white;padding:13px 15px;border-radius:11px;
+ box-shadow:0 5px 15px #19301b20;font-weight:800;font-size:13px;
+ border:2px solid transparent;cursor:pointer;z-index:2
+}
+.map-zone:hover,.map-zone.selected{border-color:#39864c;background:#f1ffe8}
+.zone-a{top:9%;left:8%}.zone-b{top:12%;right:8%}
+.zone-c{bottom:12%;left:9%}.zone-d{bottom:13%;right:8%}
+.map-visitor{position:absolute;z-index:4;top:48%;left:48%;display:none}
+.map-visitor span{background:#2673ff;color:white;padding:9px 12px;border-radius:30px;font-size:12px;box-shadow:0 3px 12px #0003}
+.map-side{background:white;border-radius:15px;padding:25px}
+.map-side h3{font-size:20px;margin-bottom:15px}
+.zone-list{display:grid;gap:10px}
+.zone-item{padding:14px;background:#f4f7ef;border-radius:9px;display:flex;justify-content:space-between;align-items:center;font-size:13px;cursor:pointer}
+.zone-item:hover{background:#e7f2df}
+.zone-item b{color:#3b8046}
+.gps-btn{width:100%;padding:15px;margin-top:20px;border:0;border-radius:9px;background:var(--green);color:white;font-weight:700}
+.gps-message{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}
+.notice{background:#fff4dc;border:1px solid #f3e3bd;border-radius:10px;padding:14px;font-size:12px;color:#775d28;line-height:1.6;margin-top:18px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{padding:25px;background:white;border-radius:13px}
+.feature .emoji{font-size:30px}
+.feature h3{margin:14px 0 9px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.7}
+footer{background:#102d20;color:white;padding:45px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;color:#b8cabb;margin-top:9px}
+footer a{color:var(--lime);text-decoration:none}
+.modal{display:none;position:fixed;inset:0;background:#07170dc9;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;border-radius:16px;max-width:420px;width:100%;padding:25px;position:relative}
+.modal-box img{width:100%;height:190px;object-fit:cover;border-radius:10px;margin:15px 0}
+.close{position:absolute;right:18px;top:15px;border:0;background:#eee;padding:8px 11px;border-radius:50%}
+@media(max-width:850px){
+ .animal-grid{grid-template-columns:repeat(2,1fr)}
+ .map-layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .feature-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ header{padding:0 5%;height:auto;min-height:70px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ nav a{font-size:12px}
+ .header-btn{padding:10px;font-size:11px}
+ .hero{min-height:500px;padding:60px 6%}
+ .container{padding:55px 6%}
+ .animal-grid{grid-template-columns:1fr}
+ .section-head h2{font-size:29px}
+ .map-canvas{min-height:340px}
+ .stat{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🐾 ZooMate<span>.</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#animals">Animals</a>
+  <a href="#map">Zoo Map</a>
+  <a href="#features">Features</a>
+ </nav>
+ <button class="header-btn" onclick="document.getElementById('map').scrollIntoView()">Explore Zoo ↗</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">THE FUTURE OF ZOO EXPLORATION</div>
+  <h1>Wildlife is closer than you think.</h1>
+  <p>Discover amazing animals, explore their habitats and find your way around the zoo with your smart digital companion.</p>
+  <div class="hero-actions">
+   <button class="primary" onclick="document.getElementById('animals').scrollIntoView()">Discover Animals →</button>
+   <button class="secondary" onclick="document.getElementById('map').scrollIntoView()">Explore Zoo Map</button>
+  </div>
+ </div>
+</section>
+
+<section class="container" style="padding-top:60px;padding-bottom:35px">
+ <div class="stats">
+  <div class="stat"><small>ANIMAL COUNT</small><h2>17</h2><p>Sample animals</p></div>
+  <div class="stat"><small>SPECIES</small><h2>6</h2><p>Different species</p></div>
+  <div class="stat"><small>ZOO ZONES</small><h2>04</h2><p>Explore each zone</p></div>
+  <div class="stat"><small>DISCOVERY</small><h2>∞</h2><p>Explore the wild</p></div>
+ </div>
+</section>
+
+<section class="container" id="animals">
+ <div class="section-head">
+  <div><div class="eyebrow" style="color:#64934b">MEET THE WILDLIFE</div>
+  <h2>Explore our animals</h2>
+  <p>Find your favourite animal and discover its habitat.</p></div>
+ </div>
+ <div class="search-area">
+  <input id="search" type="text" placeholder="🔍  Search animals..." oninput="renderAnimals()">
+  <select class="filter" id="zoneFilter" onchange="renderAnimals()">
+   <option value="All">All Zones</option>
+   <option>Zone A</option><option>Zone B</option><option>Zone C</option><option>Zone D</option>
+  </select>
+ </div>
+ <div class="animal-grid" id="animalGrid"></div>
+</section>
+
+<section class="container map-section" id="map">
+ <div class="section-head">
+  <div><div class="eyebrow" style="color:#64934b">FIND YOUR WAY</div>
+  <h2>Interactive zoo map</h2>
+  <p>Choose a zone to explore the animals living there.</p></div>
+ </div>
+ <div class="map-layout">
+  <div class="map-canvas">
+   <div class="map-road"></div><div class="map-road two"></div>
+   <button class="map-zone zone-a" onclick="selectZone('Zone A')">🦁 Zone A</button>
+   <button class="map-zone zone-b" onclick="selectZone('Zone B')">🐘 Zone B</button>
+   <button class="map-zone zone-c" onclick="selectZone('Zone C')">🦒 Zone C</button>
+   <button class="map-zone zone-d" onclick="selectZone('Zone D')">🐒 Zone D</button>
+   <div class="map-visitor" id="visitor"><span>📍 You are here</span></div>
+  </div>
+  <div class="map-side">
+   <h3>Explore zones</h3>
+   <div class="zone-list">
+    <div class="zone-item" onclick="selectZone('Zone A')"><span>🦁 Big Cats</span><b>Zone A →</b></div>
+    <div class="zone-item" onclick="selectZone('Zone B')"><span>🐘 Giants</span><b>Zone B →</b></div>
+    <div class="zone-item" onclick="selectZone('Zone C')"><span>🦒 Grasslands</span><b>Zone C →</b></div>
+    <div class="zone-item" onclick="selectZone('Zone D')"><span>🐒 Primates</span><b>Zone D →</b></div>
+   </div>
+   <div id="zoneResult" class="gps-message">Select a zone to see the animals available there.</div>
+   <button class="gps-btn" onclick="getLocation()">📍 Find My Location</button>
+   <div id="gpsMessage" class="gps-message">Allow location permission to access your phone's GPS coordinates.</div>
+   <div class="notice">Demo map: GPS shows your coordinates but does not yet calculate your position inside this sample zoo.</div>
+  </div>
+ </div>
+</section>
+
+<section class="container" id="features">
+ <div class="section-head"><div>
+  <div class="eyebrow" style="color:#64934b">WHY ZOOMATE</div>
+  <h2>Explore smarter</h2>
+  <p>Everything you need for a better zoo experience.</p>
+ </div></div>
+ <div class="feature-grid">
+  <div class="feature"><div class="emoji">🗺️</div><h3>Smart Navigation</h3><p>Explore animal zones with a simple digital zoo map.</p></div>
+  <div class="feature"><div class="emoji">🐾</div><h3>Animal Discovery</h3><p>Discover animal names, photos, habitats and information.</p></div>
+  <div class="feature"><div class="emoji">📍</div><h3>GPS Location</h3><p>Use your phone location to get your current coordinates.</p></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div><div class="logo">🐾 ZooMate.</div><p>Explore. Navigate. Discover Wildlife.</p></div>
+ <div><p>Smart Zoo Navigator – Student Project</p><p>Made for wildlife lovers 🌿</p></div>
+</footer>
+
+<div class="modal" id="animalModal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const animals=[
+ {name:"Lion",emoji:"🦁",zone:"Zone A",count:2,status:"Resting",image:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=700",description:"The lion is a large wild cat known as the king of the jungle."},
+ {name:"Tiger",emoji:"🐅",zone:"Zone A",count:1,status:"Active",image:"https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=700",description:"The tiger is a powerful wild cat with beautiful stripes."},
+ {name:"Elephant",emoji:"🐘",zone:"Zone B",count:3,status:"Feeding",image:"https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=700",description:"Elephants are intelligent animals with long trunks."},
+ {name:"Giraffe",emoji:"🦒",zone:"Zone C",count:2,status:"Active",image:"https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=700",description:"Giraffes are the tallest land animals in the world."},
+ {name:"Zebra",emoji:"🦓",zone:"Zone C",count:4,status:"Resting",image:"https://images.unsplash.com/photo-1501706362039-c6e80948e5c3?w=700",description:"Zebras are known for their unique black and white stripes."},
+ {name:"Monkey",emoji:"🐒",zone:"Zone D",count:5,status:"Active",image:"https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=700",description:"Monkeys are clever and social animals."}
+];
+
+function renderAnimals(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const zone=document.getElementById("zoneFilter").value;
+ const filtered=animals.filter(a=>
+  a.name.toLowerCase().includes(search)&&(zone==="All"||a.zone===zone)
+ );
+ const grid=document.getElementById("animalGrid");
+ if(!filtered.length){
+  grid.innerHTML="<p>No animals found. Try another search.</p>";
+  return;
+ }
+ grid.innerHTML=filtered.map(a=>`
+ <article class="animal-card">
+  <div class="animal-image">
+   <img src="${a.image}" alt="${a.name}" onerror="this.style.display='none'">
+   <span class="animal-tag">${a.zone}</span>
+  </div>
+  <div class="animal-info">
+   <h3>${a.emoji} ${a.name}</h3>
+   <p>📍 Location: ${a.zone}</p>
+   <p>🐾 Animal count: ${a.count}</p>
+   <div class="animal-bottom">
+    <span class="status">● ${a.status}</span>
+    <button class="find-btn" onclick="findAnimal('${a.name}')">View Details ↗</button>
+   </div>
+  </div>
+ </article>`).join("");
+}
+
+function findAnimal(name){
+ const a=animals.find(x=>x.name===name);
+ document.getElementById("modalContent").innerHTML=`
+ <h2>${a.emoji} ${a.name}</h2>
+ <img src="${a.image}" alt="${a.name}">
+ <p>${a.description}</p>
+ <p style="margin-top:12px">📍 Location: <b>${a.zone}</b></p>
+ <p style="margin-top:8px">🐾 Count: <b>${a.count}</b></p>
+ <p style="margin-top:8px">Status: <b>${a.status}</b></p>
+ <button class="primary" style="margin-top:18px" onclick="closeModal();selectZone('${a.zone}');document.getElementById('map').scrollIntoView()">Find on Map →</button>`;
+ document.getElementById("animalModal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("animalModal").style.display="none";
+}
+
+function selectZone(zone){
+ document.querySelectorAll(".map-zone").forEach(b=>b.classList.remove("selected"));
+ const btn=[...document.querySelectorAll(".map-zone")].find(b=>b.textContent.includes(zone));
+ if(btn)btn.classList.add("selected");
+ const list=animals.filter(a=>a.zone===zone);
+ document.getElementById("zoneResult").innerHTML=
+ "<b>"+zone+" animals:</b><br>"+list.map(a=>a.emoji+" "+a.name+" ("+a.count+")").join("<br>");
+}
+
+function getLocation(){
+ const output=document.getElementById("gpsMessage");
+ if(!navigator.geolocation){
+  output.textContent="GPS is not supported by this browser.";
+  return;
+ }
+ output.textContent="Getting your location...";
+ navigator.geolocation.getCurrentPosition(
+  pos=>{
+   document.getElementById("visitor").style.display="block";
+   output.innerHTML="📍 Location received!<br>Latitude: "+pos.coords.latitude.toFixed(5)+"<br>Longitude: "+pos.coords.longitude.toFixed(5);
+  },
+  err=>{
+   output.textContent="Location unavailable. Allow location permission and try again.";
+  },
+  {enableHighAccuracy:true,timeout:10000}
+ );
+}
+renderAnimals();
+</script>
+</body>
+</html>
